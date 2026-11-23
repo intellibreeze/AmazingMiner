@@ -84,7 +84,7 @@ Download from the [Releases](https://github.com/intellibreeze/AmazingMiner/relea
 
 | File | Platform |
 |---|---|
-| `AmazingMiner-<version>-win-x64.zip` | Windows 10 / 11, 64-bit |
+| `AmazingMiner-<version>-windows-x64.zip` | Windows 10 / 11, 64-bit |
 | `AmazingMiner-<version>-linux-x64.tar.xz` | Linux x64 (Ubuntu 22.04 or newer) |
 | `SHA256SUMS.txt` | SHA-256 checksums of both archives |
 <!-- HiveOS package, when published: | `amazingminer_custom-<version>.tar.gz` | Custom miner package for HiveOS, see [HiveOS](#hiveos) | (and "checksums of the archives" above) -->
@@ -94,7 +94,7 @@ The Windows executables and libraries are code-signed. To check a download again
 
 ```powershell
 # Windows (PowerShell)
-Get-FileHash .\AmazingMiner-<version>-win-x64.zip -Algorithm SHA256
+Get-FileHash .\AmazingMiner-<version>-windows-x64.zip -Algorithm SHA256
 ```
 
 ```bash
@@ -111,30 +111,30 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 
 <!-- BEGIN GENERATED algorithms: DevTools --render-readme, from AlgorithmCatalog.cs and config/devfee-targets.json. Do not edit. -->
 
-| Algorithm | `-a` name (aliases) | Coins | Dev fee | Notes |
-|---|---|---|---|---|
-| AbelHash | `abelian` (`abel`, `abelhash`, `abelethash`) | Abelian (ABEL) | 0 % | GPUs mine half of the blocks, SHA-256 ASICs the other half |
-| Autolykos2 | `autolykos2` (`erg`, `autolykos`, `ergo`) | Ergo (ERG) | 1 % | |
-| Blake3DCR | `blake3dcr` (`dcr`, `decred`, `blake3decred`) | Decred (DCR) | 0 % | Proof of work earns 1 % of Decred's block reward |
-| Cuckaroo29 | `cuckaroo29` (`xtm`, `c29`, `cr29`) | Tari (XTM) | 0 % | Tari's C29; GPUs with 6 GB or more |
-| Etchash | `etchash` (`etc`) | Ethereum Classic (ETC) | 0 % | |
-| Ethash | `ethash` (`ethw`) | EthereumPoW (ETHW) | 1 % | |
-| FiroPow | `firopow` (`firo`) | Firo (FIRO) | 0 % | |
-| KawPow | `kawpow` (`rvn`, `quai`, `xna`) | Ravencoin (RVN), Quai (QUAI), Neurai (XNA) | 1 % | |
-| kHeavyHash | `kheavyhash` (`kas`, `kaspa`) | Kaspa (KAS) | 0 % | ASIC-dominated: GPUs earn little |
-| NEBHash | `nebhash` (`neb`, `nebhashv2`, `neb2`) | Neural Engine Byte (NEB) | 0 % | Needs NEB's 16 MB dataset file (downloaded on first use) |
-| Noid | `noid` (`poseidon2b`, `parano1d`) | Parano1d (NOID) | 0 % | |
-| Octopus | `octopus` (`cfx`) | Conflux (CFX) | 1 % | |
-| Pearl | `pearl` (`prl`, `pearlhash`) | Pearl (PRL) | 2 % | NVIDIA GTX 1000-series and newer, all AMD |
-| ProgPowEpic | `progpowepic` (`epic`, `progpow`) | Epic Cash (EPIC) | 0 % | Mines Epic's ProgPoW blocks (about half) and pauses on RandomX and Cuckoo blocks |
-| ProgPowZ | `progpowz` (`zano`) | Zano (ZANO) | 0 % | |
-| QHash | `qhash` (`qtc`, `qubitcoin`) | Qubitcoin (QTC) | 0 % | |
-| QPoW | `qpow` (`quan`, `quantus`) | Quantus (QUAN) | 1 % | Stratum and QUIC pools |
-| XelisHash v3 | `xelishashv3` (`xel`, `xelishash`, `xelisv3`, `xelis`) | XELIS (XEL) | 1 % | |
+| Algorithm | `-a` name (aliases) | Coins | Dev fee |
+|---|---|---|---|
+| AbelHash | `abelian` (`abel`, `abelhash`, `abelethash`) | Abelian (ABEL) | 0 % |
+| Autolykos2 | `autolykos2` (`erg`, `autolykos`, `ergo`) | Ergo (ERG) | 1 % |
+| Blake3DCR | `blake3dcr` (`dcr`, `decred`, `blake3decred`) | Decred (DCR) | 0 % |
+| Cuckaroo29 | `cuckaroo29` (`xtm`, `c29`, `cr29`) | Tari (XTM) | 1 % |
+| Etchash | `etchash` (`etc`) | Ethereum Classic (ETC) | 1 % |
+| Ethash | `ethash` (`ethw`) | EthereumPoW (ETHW) | 1 % |
+| FiroPow | `firopow` (`firo`) | Firo (FIRO) | 0 % |
+| KawPow | `kawpow` (`rvn`, `quai`, `xna`) | Ravencoin (RVN), Quai (QUAI), Neurai (XNA) | 1 % |
+| kHeavyHash | `kheavyhash` (`kas`, `kaspa`) | Kaspa (KAS) | 1 % |
+| NEBHash | `nebhash` (`neb`, `nebhashv2`, `neb2`) | Neural Engine Byte (NEB) | 0 % |
+| Noid | `noid` (`poseidon2b`, `parano1d`) | Parano1d (NOID) | 0 % |
+| Octopus | `octopus` (`cfx`) | Conflux (CFX) | 1 % |
+| Pearl | `pearl` (`prl`, `pearlhash`) | Pearl (PRL) | 2 % |
+| ProgPowEpic | `progpowepic` (`epic`, `progpow`) | Epic Cash (EPIC) | 0 % |
+| ProgPowZ | `progpowz` (`zano`) | Zano (ZANO) | 0 % |
+| QHash | `qhash` (`qtc`, `qubitcoin`) | Qubitcoin (QTC) | 0 % |
+| QPoW | `qpow` (`quan`, `quantus`) | Quantus (QUAN) | 1 % |
+| XelisHash v3 | `xelishashv3` (`xel`, `xelishash`, `xelisv3`, `xelis`) | XELIS (XEL) | 1 % |
 
 <!-- END GENERATED algorithms -->
 
-Unless the Notes column says otherwise, every algorithm runs on every supported NVIDIA and AMD GPU that has enough free
+Every algorithm runs on every supported NVIDIA and AMD GPU that has enough free
 memory. `amazingminer --list-algorithms` shows, for each of your GPUs, which algorithms fit in its free memory today.
 
 ## Supported GPUs
