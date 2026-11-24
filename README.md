@@ -62,7 +62,7 @@ works on its own from the command line, and Awesome Miner can also start, monito
 | `amazingminer.exe` | The miner |
 | `amazingminer-*.dll` | The GPU engines: CUDA for NVIDIA, OpenCL for AMD. Keep them next to the miner |
 | `msquic.dll`, `MsQuic.txt` | The QUIC library for QPoW pools that use QUIC, and its license notice |
-| `mine-*.bat` | Start scripts for Kryptex pools: open one in a text editor, set `WALLET`, then run it |
+| `pools\mine-*.bat` | Start scripts for mining pools: open one in a text editor, set `WALLET`, then run it |
 | `license.txt` | The license |
 | `readme.txt` | This file |
 -->
@@ -73,7 +73,7 @@ works on its own from the command line, and Awesome Miner can also start, monito
 |---|---|
 | `amazingminer` | The miner |
 | `libamazingminer-*.so` | The GPU engines: CUDA for NVIDIA, OpenCL for AMD. Keep them next to the miner |
-| `mine-*.sh` | Start scripts for Kryptex pools: open one in a text editor, set `WALLET`, then run it |
+| `pools/mine-*.sh` | Start scripts for mining pools: open one in a text editor, set `WALLET`, then run it |
 | `license.txt` | The license |
 | `readme.txt` | This file |
 -->
@@ -109,7 +109,7 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 
 ## Supported algorithms
 
-<!-- BEGIN GENERATED algorithms: DevTools --render-readme, from AlgorithmCatalog.cs and config/devfee-targets.json. Do not edit. -->
+<!-- BEGIN GENERATED algorithms: DevTools --render-readme, from AlgorithmCatalog.cs, config/coins.json and config/devfee-targets.json. Do not edit. -->
 
 | Algorithm | `-a` name (aliases) | Coins | Dev fee |
 |---|---|---|---|
@@ -118,16 +118,18 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 | Blake3DCR | `blake3dcr` (`dcr`, `decred`, `blake3decred`) | Decred (DCR) | 0 % |
 | Cuckaroo29 | `cuckaroo29` (`xtm`, `c29`, `cr29`) | Tari (XTM) | 1 % |
 | Etchash | `etchash` (`etc`) | Ethereum Classic (ETC) | 1 % |
-| Ethash | `ethash` (`ethw`) | EthereumPoW (ETHW) | 1 % |
+| Ethash | `ethash` (`ethw`, `octa`, `qkc`) | EthereumPoW (ETHW), OctaSpace (OCTA), QuarkChain (QKC) | 1 % |
 | FiroPow | `firopow` (`firo`) | Firo (FIRO) | 0 % |
-| KawPow | `kawpow` (`rvn`, `quai`, `xna`) | Ravencoin (RVN), Quai (QUAI), Neurai (XNA) | 1 % |
+| KawPow | `kawpow` (`rvn`, `neox`, `quai`, `xna`) | Ravencoin (RVN), Neoxa (NEOX), Quai (QUAI), Neurai (XNA) | 1 % |
 | kHeavyHash | `kheavyhash` (`kas`, `kaspa`) | Kaspa (KAS) | 1 % |
 | NEBHash | `nebhash` (`neb`, `nebhashv2`, `neb2`) | Neural Engine Byte (NEB) | 0 % |
+| NexaPow | `nexapow` (`nexa`) | Nexa (NEXA) | 1 % |
 | Noid | `noid` (`poseidon2b`, `parano1d`) | Parano1d (NOID) | 0 % |
 | Octopus | `octopus` (`cfx`) | Conflux (CFX) | 1 % |
 | Pearl | `pearl` (`prl`, `pearlhash`) | Pearl (PRL) | 2 % |
 | ProgPowEpic | `progpowepic` (`epic`, `progpow`) | Epic Cash (EPIC) | 0 % |
 | ProgPowZ | `progpowz` (`zano`) | Zano (ZANO) | 0 % |
+| Proxima | `proxima` (`prox`, `txidblake2b`) | Proxima (PROX) | 0 % |
 | QHash | `qhash` (`qtc`, `qubitcoin`) | Qubitcoin (QTC) | 0 % |
 | QPoW | `qpow` (`quan`, `quantus`) | Quantus (QUAN) | 1 % |
 | XelisHash v3 | `xelishashv3` (`xel`, `xelishash`, `xelisv3`, `xelis`) | XELIS (XEL) | 1 % |
