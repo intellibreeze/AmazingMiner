@@ -11,12 +11,31 @@ tools/README.md, DevTools "r", has the details. -->
 
 <h1 align="center">Amazing Miner</h1>
 
+<h3 align="center">Next-generation mining software for NVIDIA and AMD GPUs</h3>
+
 <p align="center">
-  GPU mining software for NVIDIA and AMD, from the team behind <a href="https://www.awesomeminer.com">Awesome Miner</a>.
+  Top performance, set up in your browser in one minute.<br>
+  <i>Why settle for anything less than Amazing?</i>
+</p>
+
+<!-- BEGIN GENERATED coins: DevTools --render-readme, from config/algorithms.json, config/coins.json and config/devfee-targets.json. Do not edit. -->
+
+<p align="center">
+  Abelian&nbsp;· Conflux&nbsp;· Decred&nbsp;· Epic&nbsp;Cash&nbsp;· Ergo&nbsp;· Ethereum&nbsp;Classic&nbsp;· EthereumPoW&nbsp;· Firo&nbsp;· Kaspa&nbsp;· Neoxa&nbsp;· Neurai&nbsp;· Neural&nbsp;Engine&nbsp;Byte&nbsp;· Nexa&nbsp;· OctaSpace&nbsp;· Parano1d&nbsp;· Pearl&nbsp;· Proxima&nbsp;· Quai&nbsp;· Quantus&nbsp;· QuarkChain&nbsp;· Qubitcoin&nbsp;· Ravencoin&nbsp;· Tari&nbsp;· XELIS&nbsp;· Zano
 </p>
 
 <p align="center">
+  <sub>25 coins · 20 algorithms · no dev fee on 9 of them</sub>
+</p>
+
+<!-- END GENERATED coins -->
+
+<p align="center">
   <a href="https://github.com/intellibreeze/AmazingMiner/releases/latest"><b>Download the latest release</b></a>
+  ·
+  <a href="#mine-from-your-browser">Web interface</a>
+  ·
+  <a href="#why-amazing-miner">Why Amazing Miner</a>
   ·
   <a href="#supported-algorithms">Algorithms</a>
   ·
@@ -40,19 +59,101 @@ tools/README.md, DevTools "r", has the details. -->
 The newest release and this readme: https://github.com/intellibreeze/AmazingMiner
 -->
 
-Amazing Miner is a command-line GPU miner for Windows and Linux. It is made by IntelliBreeze, the developers of
-[Awesome Miner](https://www.awesomeminer.com), the mining farm management and profit-switching software. Amazing Miner
-works on its own from the command line, and Awesome Miner can also start, monitor and profit-switch it.
+## Mine from your browser
 
-- **NVIDIA and AMD together:** one process mines on all GPUs of both vendors in a mixed rig.
-- **Only the GPU driver is needed:** a single native executable, with no .NET runtime, CUDA toolkit or AMD SDK to install.
-- **Every share is checked before it is sent:** the CPU verifies each result the GPU finds, so faulty overclocks
-  show up as hardware errors instead of rejected shares.
-- **Failover pools:** repeat `-o` to add backup pools. A pool that keeps failing is retried with backoff, so the pool
-  does not ban your IP.
-- **Read-only HTTP API:** one JSON document with hashrates, shares, pools and per-GPU sensors (temperature, fan,
-  power, clocks).
-- **Low dev fee:** 0–2 % depending on the algorithm. See [Dev fee](#dev-fee).
+No batch files to edit, no options to look up. Start `amazingminer` (on Windows, double-click it) and its web page
+opens in your browser. Three steps later you are mining. The page comes with the miner and needs no internet
+connection and no account.
+
+### 1. Pick your coin
+
+Every coin Amazing Miner mines, with its logo and algorithm. Before you choose, each coin says whether your GPUs can
+mine it: the miner has already checked every GPU's free memory, so you never pick a coin your card cannot run.
+
+<!-- github-only -->
+<p align="center">
+  <img src="images/web-setup-coin.png" alt="Choosing the coin on the web page" width="800">
+</p>
+<!-- /github-only -->
+
+### 2. Pick your pool
+
+The pools for that coin are ready to choose, with their servers and backup servers filled in, or type in any other
+pool. Enter your wallet: the page tells you what the pool expects. **Test connection** logs in to the pool and waits
+for work before you start, so a wrong address or port shows up at once. The page also shows your settings as a command
+line, ready to copy into a script or onto your next rig.
+
+<!-- github-only -->
+<p align="center">
+  <img src="images/web-setup-pool.png" alt="Choosing the pool and wallet on the web page" width="800">
+</p>
+<!-- /github-only -->
+
+### 3. Watch it mine
+
+Hashrate, shares, power, efficiency and what you earn per day, at a glance, with charts of the last hour. Every GPU
+with its hashrate, core, hotspot and memory temperatures, fan, clocks and power. Pause and resume mining with one
+click, or switch to another coin or pool from the top bar, without restarting the miner.
+
+<!-- github-only -->
+<p align="center">
+  <img src="images/web-overview.png" alt="The mining overview on the web page" width="800">
+</p>
+<!-- /github-only -->
+
+The next start mines at once with the same settings. Check on a rig without a screen from your phone or another
+computer on your network, and sign in with a password to control it from there too (see [Web page](#web-page)). Light
+and dark theme included.
+Prefer the command line? Every setting is an option too: see [Usage](#usage).
+
+## Why Amazing Miner
+
+### Pause and resume in a second
+
+Want to play a game, or is power expensive this hour? Press **Pause**: the GPUs drop to idle power at once, while the
+miner keeps everything ready, DAG and pool connection included. Press **Start** and it is mining
+again in about a second: no DAG to build again, no reconnecting, no waiting.
+
+### See what you earn, live
+
+The revenue per day, in coins and in dollars, right next to the hashrate: in the console and on the web page, updated
+every hour. No profit calculator needed to know if your rig pays.
+
+### Tuned for speed on every GPU generation
+
+Every algorithm is optimized and benchmarked against the leading miners on NVIDIA from GTX 10 to RTX 50 and on AMD from
+RX 5000 to RX 9000, with GPU kernels tuned for each generation.
+
+### One miner for every rig
+
+NVIDIA and AMD GPUs mine side by side in one process, from the GTX 750 to the RTX 50-series and from the RX 400 to the
+RX 9000-series, on Windows and Linux. One file and the GPU driver are all you need: no CUDA toolkit, no AMD SDK, no
+runtime to install.
+
+### Only good shares reach the pool
+
+The CPU checks every result before it goes to the pool. An unstable overclock shows up as a hardware error on that GPU,
+not as rejected shares and a lower payout.
+
+### GPU tuning and monitoring built in
+
+Power limit, core and memory clocks, voltage offset and fan, per GPU, set back when the miner exits. Watch hashrate,
+temperatures (memory too), power, efficiency and clocks on the web page, with charts of the last hour.
+
+### Pools that never stop you
+
+Backup pools take over when the main pool fails, and the miner goes back to it once it works again. Retries are spaced
+so pools do not ban your IP. TLS and QUIC pools are supported, and a SOCKS5 proxy (Tor, an SSH tunnel) when your
+network needs one.
+
+### No dev fee on many algorithms
+
+Many algorithms have no dev fee at all, the others 1–2 %. See [Supported algorithms](#supported-algorithms).
+
+### From the makers of Awesome Miner
+
+Amazing Miner is made by IntelliBreeze, the team behind [Awesome Miner](https://www.awesomeminer.com), the mining farm
+management and profit-switching software. Awesome Miner can start, monitor and profit-switch Amazing Miner for you.
 
 <!-- package-only windows
 ## Files
@@ -109,7 +210,7 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 
 ## Supported algorithms
 
-<!-- BEGIN GENERATED algorithms: DevTools --render-readme, from AlgorithmCatalog.cs, config/coins.json and config/devfee-targets.json. Do not edit. -->
+<!-- BEGIN GENERATED algorithms: DevTools --render-readme, from config/algorithms.json, config/coins.json and config/devfee-targets.json. Do not edit. -->
 
 | Algorithm | `-a` name (aliases) | Coins | Dev fee |
 |---|---|---|---|
@@ -126,7 +227,7 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 | NexaPow | `nexapow` (`nexa`) | Nexa (NEXA) | 1 % |
 | Noid | `noid` (`poseidon2b`, `parano1d`) | Parano1d (NOID) | 0 % |
 | Octopus | `octopus` (`cfx`) | Conflux (CFX) | 1 % |
-| Pearl | `pearl` (`prl`, `pearlhash`) | Pearl (PRL) | 2 % |
+| PearlHash | `pearl` (`prl`, `pearlhash`) | Pearl (PRL) | 2 % |
 | ProgPowEpic | `progpowepic` (`epic`, `progpow`) | Epic Cash (EPIC) | 0 % |
 | ProgPowZ | `progpowz` (`zano`) | Zano (ZANO) | 0 % |
 | Proxima | `proxima` (`prox`, `txidblake2b`) | Proxima (PROX) | 0 % |
@@ -149,16 +250,13 @@ memory. `amazingminer --list-algorithms` shows, for each of your GPUs, which alg
 | NVIDIA | Turing | RTX 2000-series, GTX 1600-series |
 | NVIDIA | Volta | TITAN V, Tesla V100 |
 | NVIDIA | Pascal | GTX 1000-series |
-| NVIDIA | Maxwell | GTX 750 / 750 Ti, GTX 900-series |
+<!-- | NVIDIA | Maxwell | GTX 750 / 750 Ti, GTX 900-series |-->
 | AMD | RDNA 4 | RX 9000-series |
 | AMD | RDNA 3 | RX 7000-series |
 | AMD | RDNA 2 | RX 6000-series |
 | AMD | RDNA 1 | RX 5000-series |
 | AMD | Vega | RX Vega 56 / 64, Radeon VII |
-| AMD | Polaris | RX 400-series, RX 500-series |
-
-NVIDIA data-center GPUs (A100, H100, B200) are not supported in this release: `--list-devices` lists them as not
-supported. Intel GPUs are not supported.
+<!-- | AMD | Polaris | RX 400-series, RX 500-series | -->
 
 ## Driver requirements
 
@@ -262,6 +360,7 @@ Usage: amazingminer -a <algorithm> -o <pool url> -u <wallet.worker> [options]
 | `-d, --devices <list>` | GPUs to use, numbered in PCI bus order as `--list-devices` shows them, e.g. `-d 0,2` for the first and third GPU (default: all supported GPUs) |
 | `--no-strict-ssl` | Accept invalid pool TLS certificates |
 | `--tls-cert-sha256 <hex>` | Accept exactly the pool certificate with this SHA-256 fingerprint (QUIC pools publish it for their self-signed certificates). Give once for all pools, or once per pool; `-` for none |
+| `--proxy <url>` | Connect to the pools through a SOCKS5 proxy (Tor, an SSH tunnel, a proxy on your network): `socks5h://[user:password@]host:port` (the proxy looks up the pool's name), `socks5://...` (this computer looks it up), or `host:port`. The dev fee and the coin data go through it too. Not for `quic://` pools. Through a proxy you do not run yourself, use a `stratum+ssl` pool
 | `--coin <ticker>` | The coin you mine, e.g. `--coin RVN`, for the [estimated revenue](#estimated-revenue) next to the hashrate. Default: told by `-a` (`-a rvn`, or an algorithm with one coin) or by the pool |
 | `--no-coin-data` | Do not download coin data: no revenue is shown. See [Estimated revenue](#estimated-revenue) |
 
@@ -314,6 +413,7 @@ vendor. Tuning needs administrator or root rights, except AMD on Windows; `--lis
 | `--benchmark` | Hash a synthetic job without a pool and report the hashrate (also on the API) |
 | `--benchmark-seconds <n>` | Benchmark duration (default: 60; 0 runs until stopped) |
 | `--epoch <n>` | DAG epoch for the benchmark (default: the main coin's current DAG size). For autolykos2: the block height |
+| `--no-watchdog` | Do not restart the miner after a lost GPU or a crash. For tools that restart it themselves, such as Awesome Miner and HiveOS |
 | `-h, --help` | Show the help |
 | `-v, --version` | Show the version |
 
@@ -346,7 +446,9 @@ amazingminer -a kawpow -o stratum+tcp://main-pool:7031 -o stratum+tcp://backup-p
 
 ### Exit codes
 
-Useful for watchdog scripts:
+When a GPU stops responding or the miner crashes, Amazing Miner restarts itself (at most 5 times an hour).
+`--no-watchdog` turns this off, for tools that restart the miner themselves; the codes below are then useful for
+watchdog scripts:
 
 | Code | Meaning |
 |---|---|
@@ -355,7 +457,7 @@ Useful for watchdog scripts:
 | 2 | No usable GPU |
 | 3 | Integrity check failed |
 | 4 | Fatal runtime error |
-| 5 | A GPU was lost: it stopped responding, the driver reset it, or a GPU kernel crashed. Often caused by an unstable overclock. A reboot may be needed before the GPU works again |
+| 5 | A GPU was lost: it stopped responding, the driver reset it, or a GPU kernel crashed. Often caused by an unstable overclock. A new start usually works; sometimes a reboot is needed first |
 | 6 | Shutdown did not finish within 30 s because a GPU driver call did not return. A reboot may be needed |
 | 7 | `--tune-only` or `--tune-reset` could not apply every setting (no administrator or root rights, or the driver refused one) |
 
@@ -406,8 +508,8 @@ The API is read-only. Use
 
 After each statistics table the miner shows what the hashrate earns per day, for example
 `kawpow 39.18 MH/s · RVN ≈ 108 RVN / $0.172 per day`. It is an estimate before the pool's fee and after the dev fee,
-from coin data (coins per hash and prices, from Hashrate.no and WhatToMine) that the miner downloads from Awesome
-Miner's cloud at start and then every hour, in the background. Data more than 3 hours old is not used.
+from coin data (coins per hash and prices) that the miner downloads from Awesome Miner's cloud at start and then
+every hour, in the background. Data more than 3 hours old is not used.
 
 The miner works out the coin from `-a` (`-a rvn`, or an algorithm with one coin), from the pools it knows, or from the
 pool's host name (`rvn.2miners.com`), and logs where it came from. If it cannot tell, or tells wrong, set it with
