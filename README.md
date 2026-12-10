@@ -99,6 +99,18 @@ Backup pools take over when the main pool fails, and the miner goes back to it o
 so pools do not ban your IP. TLS and QUIC pools are supported, and a SOCKS5 proxy (Tor, an SSH tunnel) when your
 network needs one.
 
+### IntelliTune: less power, same hashrate
+
+Tell the miner how much of its hashrate each GPU must keep, and it finds the lowest core clock that holds it, every GPU
+on its own, while mining goes on. The result is saved for the next start, and the miner keeps watching: if the hashrate
+drops, it raises the clock again.
+
+### Hashrate split for hosting and shared rigs
+
+Send a share of the hashrate to a second pool or wallet: a hosting fee paid as a percentage, or two owners of one rig.
+The GPUs take turns within every 10 minutes while both pools stay connected, so changing over costs nothing and only
+time spent mining counts.
+
 ### A low 1 % dev fee
 
 The same 1 % on every algorithm, mined in short windows while your own pool connection stays open. See
