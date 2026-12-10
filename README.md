@@ -32,7 +32,15 @@
 </p>
 
 <p align="center">
+  Console view
+</p>
+
+<p align="center">
   <img src="images/console-1.png" alt="Amazing Miner mining Pearl on four RTX 5070 GPUs in a console window" width="800">
+</p>
+
+<p align="center">
+  Built-in web interface for monitoring and administration
 </p>
 
 <p align="center">
@@ -144,25 +152,6 @@ website:
 | `SHA256SUMS.txt` | SHA-256 checksums of the archives |
 | `SHA256SUMS.txt.asc` | GPG signature of `SHA256SUMS.txt` |
 
-The Windows executables and libraries are code-signed. `SHA256SUMS.txt` is signed with the Intellibreeze release
-signing key ([release-signing-key.asc](https://github.com/intellibreeze/AmazingMiner/blob/HEAD/release-signing-key.asc),
-also on keys.openpgp.org), fingerprint `AC97 692E 9648 8C12 1A44  11E3 FB50 F8AC DE38 9460`. To check a download:
-
-```powershell
-# Windows (PowerShell)
-Get-FileHash .\AmazingMiner-<version>-windows-x64.zip -Algorithm SHA256
-```
-
-```bash
-# Linux
-gpg --keyserver hkps://keys.openpgp.org --recv-keys AC97692E96488C121A4411E3FB50F8ACDE389460
-gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
-sha256sum -c SHA256SUMS.txt --ignore-missing
-```
-
-> **Antivirus:** many antivirus products flag every cryptocurrency miner as a "potentially unwanted application",
-> whoever made it. If yours removes `amazingminer.exe`, add an exclusion for the Amazing Miner folder. Download
-> Amazing Miner only from the Awesome Miner website.
 <!-- /web-only -->
 
 ## Supported algorithms
