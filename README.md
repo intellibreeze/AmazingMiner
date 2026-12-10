@@ -26,9 +26,9 @@
 <!-- END GENERATED coins -->
 
 <p align="center">
-  <a href="https://www.awesomeminer.com/download#amazingminer"><b>Download the latest release</b></a>
+  <a href="https://www.awesomeminer.com/amazingminer"><b>Website</b></a>
   ·
-  <a href="#built-in-web-interface">Web interface</a>
+  <a href="https://www.awesomeminer.com/download#amazingminer"><b>Download the latest release</b></a>
   ·
   <a href="#why-amazing-miner">Why Amazing Miner</a>
   ·
@@ -39,6 +39,14 @@
   <a href="#driver-requirements">Drivers</a>
   ·
   <a href="#usage">Usage</a>
+</p>
+
+<p align="center">
+  <img src="images/console-1.png" alt="Amazing Miner mining Pearl on four RTX 5070 GPUs in a console window" width="800">
+</p>
+
+<p align="center">
+  <img src="images/web-overview.png" alt="The mining overview on the web page" width="800">
 </p>
 
 ---
@@ -53,53 +61,6 @@
 The newest release and the documentation: https://www.awesomeminer.com/amazingminer
 -->
 <!-- overview -->
-
-## Built-in web interface
-
-No batch files to edit, no options to look up. Start `amazingminer` (on Windows, double-click it) and its web page
-opens in your browser. Three steps later you are mining. The page comes with the miner and needs no internet
-connection and no account.
-
-### 1. Pick your coin
-
-Every coin Amazing Miner mines, with its logo and algorithm. Before you choose, each coin says whether your GPUs can
-mine it: the miner has already checked every GPU's free memory, so you never pick a coin your card cannot run.
-
-<!-- github-only -->
-<p align="center">
-  <img src="images/web-setup-coin.png" alt="Choosing the coin on the web page" width="800">
-</p>
-<!-- /github-only -->
-
-### 2. Pick your pool
-
-The pools for that coin are ready to choose, with their servers and backup servers filled in, or type in any other
-pool. Enter your wallet: the page tells you what the pool expects. **Test connection** logs in to the pool and waits
-for work before you start, so a wrong address or port shows up at once. The page also shows your settings as a command
-line, ready to copy into a script or onto your next rig.
-
-<!-- github-only -->
-<p align="center">
-  <img src="images/web-setup-pool.png" alt="Choosing the pool and wallet on the web page" width="800">
-</p>
-<!-- /github-only -->
-
-### 3. Watch it mine
-
-Hashrate, shares, power, efficiency and what you earn per day, at a glance, with charts of the last hour. Every GPU
-with its hashrate, core, hotspot and memory temperatures, fan, clocks and power. Pause and resume mining with one
-click, or switch to another coin or pool from the top bar, without restarting the miner.
-
-<!-- github-only -->
-<p align="center">
-  <img src="images/web-overview.png" alt="The mining overview on the web page" width="800">
-</p>
-<!-- /github-only -->
-
-The next start mines at once with the same settings. Check on a rig without a screen from your phone or another
-computer on your network, and sign in with a password to control it from there too (see [Web page](#web-page)). Light
-and dark theme included.
-Prefer the command line? Every setting is an option too: see [Usage](#usage).
 
 ## Why Amazing Miner
 
