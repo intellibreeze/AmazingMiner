@@ -29,16 +29,6 @@
   <a href="https://www.awesomeminer.com/amazingminer"><b>Website</b></a>
   ·
   <a href="https://www.awesomeminer.com/download#amazingminer"><b>Download the latest release</b></a>
-  ·
-  <a href="#why-amazing-miner">Why Amazing Miner</a>
-  ·
-  <a href="#supported-algorithms">Algorithms</a>
-  ·
-  <a href="#supported-gpus">GPUs</a>
-  ·
-  <a href="#driver-requirements">Drivers</a>
-  ·
-  <a href="#usage">Usage</a>
 </p>
 
 <p align="center">
