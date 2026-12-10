@@ -1,0 +1,27 @@
+<!-- Amazing Miner's release notes, newest version first: the one place they are written (build/README.md "Release
+notes"). Each version is a level-2 heading "## <version>", the date it is released in parentheses after it once it is
+("## 0.3.5 (December 8, 2026)"), and its notes under it: one "- " line each, short, plain text (no Markdown, no HTML,
+no subheadings). latest.json carries every version's notes up to the one published ("releases": the website's page
+awesomeminer.com/amazingminer/release-notes, the partner brands' own pages); the version's notes are also the GitHub
+release's text, and this file the repository's CHANGELOG.md. A public build is published only when this file has its
+version. Partner brands publish these notes too, with "Amazing Miner" replaced by the brand's name: no links to
+awesomeminer.com and no "amazingminer" command lines in the notes. -->
+# Amazing Miner release notes
+
+## 0.5.2 (December 8, 2026)
+- The first public release of Amazing Miner
+- 22 algorithms, all popular coins included
+- NVIDIA, AMD and Intel Arc GPUs mine side by side in one rig, on Windows and Linux. The GPU driver is all you need: no CUDA toolkit, SDK or runtime to install
+- Built-in web page: pick your coin and your pool, press Start and watch it mine. No batch files to edit
+- Pause and resume in a second, from the web page or the HTTP API. The GPUs keep their memory and the pool stays connected
+- Estimated earnings per day, in coins and in dollars, right next to the hashrate
+- Every result is checked on the CPU before it goes to the pool: an unstable overclock shows up as hardware errors on that GPU, not as rejected shares
+- GPU tuning per GPU: power limit, core and memory clocks, voltage offset and fan speed, set back when the miner exits
+- IntelliTune: the miner finds the lowest core clock that keeps the share of the hashrate you choose, for less power and heat
+- Monitoring of hashrate, temperatures (memory too), power, efficiency and clocks, with charts of the last hour
+- Temperature limits pause a GPU that runs too hot and resume it once it has cooled down
+- Failover pools, with retries spaced so that pools do not ban your IP. TLS and QUIC pools, a SOCKS5 proxy and DNS over HTTPS for networks that block pools
+- Hashrate split: a share of the hashrate to a second pool or wallet, for a hosting fee or a shared rig
+- Works with Awesome Miner: it can start, monitor and profit-switch the miner
+- Ready-made packages for HiveOS and mmpOS, and a watchdog that restarts the miner after a lost GPU or a crash
+- A 1 % dev fee, the same on every algorithm
