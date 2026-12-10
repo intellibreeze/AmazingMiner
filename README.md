@@ -31,6 +31,10 @@
   <a href="https://www.awesomeminer.com/download#amazingminer"><b>Download the latest release</b></a>
 </p>
 
+---
+
+## Screenshots
+
 <p align="center">
   Console view
 </p>
