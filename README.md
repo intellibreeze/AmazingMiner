@@ -35,23 +35,18 @@
 
 ## Screenshots
 
-<p align="center">
-  Console view
-</p>
+Console view
 
 <p align="center">
   <img src="images/console-1.png" alt="Amazing Miner mining Pearl on four RTX 5070 GPUs in a console window" width="800">
 </p>
 
-<p align="center">
-  Built-in web interface for monitoring and administration
-</p>
+Built-in web interface for monitoring and administration
 
 <p align="center">
   <img src="images/web-overview.png" alt="The mining overview on the web page" width="800">
 </p>
 
----
 <!-- /github-only -->
 <!-- package-only windows
 # Amazing Miner for Windows
