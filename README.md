@@ -39,10 +39,6 @@
   <a href="#driver-requirements">Drivers</a>
   ·
   <a href="#usage">Usage</a>
-  ·
-  <a href="#hiveos">HiveOS</a>
-  ·
-  <a href="#mmpos">mmpOS</a>
 </p>
 
 ---
@@ -193,7 +189,7 @@ website:
 |---|---|
 | `AmazingMiner-<version>-windows-x64.zip` | Windows 10 / 11, 64-bit |
 | `AmazingMiner-<version>-linux-x64.tar.xz` | Linux x64 (Ubuntu 22.04 or newer) |
-| `amazingminer_custom-<version>.tar.gz` | HiveOS and mmpOS (custom miner), see [HiveOS](#hiveos) and [mmpOS](#mmpos) |
+| `amazingminer_custom-<version>.tar.gz` | HiveOS and mmpOS (custom miner) |
 | `SHA256SUMS.txt` | SHA-256 checksums of the archives |
 | `SHA256SUMS.txt.asc` | GPG signature of `SHA256SUMS.txt` |
 
@@ -534,163 +530,6 @@ amazingminer -a etchash -o stratum+tcp://pool:1010 -u WALLET.rig1 --intelli-tune
   6000 and 7000 on Windows (AMD Software installed) and on Linux (root, with overdrive enabled, as HiveOS has it); Intel
   Arc A-series on Linux (root). Several GPUs are tuned at once, each on its own. Not yet for KawPow, FiroPow, ProgPowZ, ProgPowEpic, NebHash, XelisHashV3 and Cuckaroo29. A power limit, memory
   clock or memory offset from your management tool or `--pl` / `--moff` stays; leave the core clock out of them.
-
-### Exit codes
-
-When a GPU stops responding or the miner crashes, Amazing Miner restarts itself (at most 5 times an hour).
-`--no-watchdog` turns this off, for tools that restart the miner themselves; the codes below are then useful for
-watchdog scripts:
-
-| Code | Meaning |
-|---|---|
-| 0 | Normal exit |
-| 1 | Invalid command line |
-| 2 | No usable GPU |
-| 3 | Integrity check failed |
-| 4 | Fatal runtime error |
-| 5 | A GPU was lost: it stopped responding, the driver reset it, or a GPU kernel crashed. Often caused by an unstable overclock. A new start usually works; sometimes a reboot is needed first |
-| 6 | Shutdown did not finish within 30 s because a GPU driver call did not return. A reboot may be needed |
-| 7 | `--tune-only` or `--tune-reset` could not apply every setting (no administrator or root rights, or the driver refused one) |
-| 8 | With `--reject-limit`: every pool rejected that many shares in a row. A new start connects again from the first pool |
-
-## HiveOS
-
-Amazing Miner runs on HiveOS as a custom miner. The HiveOS dashboard shows each GPU's hashrate, temperature and fan,
-and the shares; the miner's log and settings are in HiveOS's Miner Actions menu.
-
-**You need**
-
-- A rig in your HiveOS account, with a HiveOS image based on Ubuntu 22.04 or newer.
-- For NVIDIA GTX 16, RTX 20 and newer: NVIDIA driver 580 or newer. Older HiveOS images come with 550. The rig's
-  **Overview** shows the driver under **Drivers** (the line starting with **N**). To update it, open **Worker
-  Commands** (`>_` at the top of the rig's page), run `nvidia-driver-update 580` and reboot the rig when it has
-  finished. GTX 10 and older work from driver 525.60 (see [Driver requirements](#driver-requirements)).
-- Your wallet address for the coin, and a pool for it.
-
-### 1. Add your wallet
-
-In your farm's **Wallets** tab, click **Add Wallet**. Choose the coin (for example PRL for Pearl), paste your wallet
-address (or your account name, on pools that use one), give the wallet a name and click **Create**.
-
-### 2. Create a flight sheet
-
-In the **Flight Sheets** tab, choose your coin and your wallet, Pool **Configure in miner** and Miner **Custom**, then
-click **Setup Miner Config**:
-
-| Field | Value |
-|---|---|
-| Miner name | `amazingminer_custom`: HiveOS fills it in from the Installation URL |
-| Installation URL | `https://download.intellibreeze.com/download/amazingminer/setup/amazingminer_custom-<version>.tar.gz`, with the newest version from the [download page](https://www.awesomeminer.com/download#amazingminer) |
-| Hash algorithm | HiveOS fills it in from the coin (`pearlhash` for Pearl). Amazing Miner's own names work too: see [Supported algorithms](#supported-algorithms) |
-| Wallet and worker template | `%WAL%.%WORKER_NAME%` |
-| Pool URL | The pool, for example `stratum+tcp://prl.kryptex.network:7048`. More URLs, one per line, are backup pools, used in that order |
-| Pass | `x`, or what the pool asks for |
-| Extra config arguments | Optional: more [options](#command-line-options), for example `-d 0,2` to mine on GPUs 0 and 2 only |
-
-<!-- web-only -->
-<p align="center">
-  <img src="images/hiveos-custom-config.png" alt="Setup Miner Config in a HiveOS flight sheet, filled in for Amazing Miner" width="672">
-</p>
-<!-- /web-only -->
-
-Click **Apply Changes**, give the flight sheet a name and click **Create Flight Sheet**.
-
-### 3. Start mining
-
-Open the rig in the **Workers** tab, go to its **Flight Sheet** tab and click the rocket next to your flight sheet.
-The first start takes a few minutes while HiveOS downloads Amazing Miner. Then the rig shows the miner
-`amazingminer_custom` with each GPU's hashrate, temperature and fan, and the accepted shares.
-
-**Miner Actions** (the pick-axe at the top of the rig's page) has Miner Log, Miner Config, Stop Miner, Start Miner and
-Restart Miner. A stopped miner starts again when the rig reboots.
-
-### Updating
-
-Edit the flight sheet: in **Setup Miner Config**, put the new version's link in **Installation URL**, click **Apply
-Changes** and save the flight sheet. The rigs that use it install the new version by themselves.
-
-### Tips
-
-- Set clocks, power limits and fans in HiveOS (**Overclocking**, **Autofan**), and leave Amazing Miner's GPU tuning
-  options out of the extra config.
-- A GPU at 0: **Miner Log** says why, for example not enough GPU memory for that algorithm, or an NVIDIA driver that
-  is too old.
-- The API listens on `127.0.0.1:4025`, where HiveOS reads it. `--api-bind 0.0.0.0:4025` in the extra config opens it,
-  and the [web page](#web-page), to your network.
-
-## mmpOS
-
-Amazing Miner runs on mmpOS as a custom miner, from the same package as on HiveOS. The mmpOS dashboard shows each
-GPU's hashrate, temperature and fan, and the shares.
-
-**You need**
-
-- A rig in your mmpOS account.
-- For NVIDIA GTX 16, RTX 20 and newer: NVIDIA driver 580 or newer (see [Driver requirements](#driver-requirements)).
-- Your wallet address for the coin, and a pool for it.
-
-### 1. Add your wallet
-
-Under **Wallets**, add a wallet: a **Name of wallet**, the **Coin** (for example Pearl) and the **Address** (or your
-account name, on pools that use one).
-
-### 2. Add the pool
-
-Under **Pools**, add a pool:
-
-| Field | Value |
-|---|---|
-| Coin, Wallet | Your coin and the wallet from step 1 |
-| Hostname | The pool's host, for example `prl.kryptex.network`. For the pool's SSL/TLS port, put `stratum+ssl://` before it: `stratum+ssl://prl.kryptex.network` |
-| Use SSL/TLS to connect to pool | Leave it off: mmpOS does not pass it to a custom miner. The hostname above chooses SSL/TLS |
-| Port | The pool's port, for example `7048` (Kryptex's SSL/TLS port for Pearl: `8048`) |
-| Username | Leave `%wallet_address%.%rig_name%%miner_id%`: your wallet and the rig's name |
-| Pool needs password | Off, unless the pool asks for one |
-
-### 3. Create a miner profile
-
-Under **Miner profiles**, click **Add profile**. On **BASICS**:
-
-| Field | Value |
-|---|---|
-| Coin | Your coin |
-| Platform | **Linux / mmpOS** |
-| Miner | **Custom miner** |
-| Custom miner download url | `https://download.intellibreeze.com/download/amazingminer/setup/amazingminer_custom-<version>.tar.gz`, with the newest version from the [download page](https://www.awesomeminer.com/download#amazingminer) |
-| Pools | The pool from step 2 |
-
-On **ADVANCED**, leave **Arguments** as mmpOS fills it in:
-
-```
-./mmp-launch.sh --coin %coin% --pool %pool_server%:%pool_port% --user %user% --password %password% --api-port %api_port%
-```
-
-mmpOS puts in the coin, the pool, your wallet and worker, and the **Api port** at each start. More
-[options](#command-line-options) go at the end of the line, for example `-d 0,2` to mine on GPUs 0 and 2 only. The coin's ticker chooses the algorithm (`-a prl`); for a
-coin Amazing Miner does not know by its ticker, add `-a` with the algorithm (see
-[Supported algorithms](#supported-algorithms)). Save the profile.
-
-### 4. Start mining
-
-Under **Rigs**, open your rig, click **Switch miner profile** (the second button at the top right of the rig's page)
-and choose the profile from step 3. The first start takes a minute or two while mmpOS
-downloads Amazing Miner. Then the rig shows its hashrate, each GPU's hashrate, temperature and fan, and the shares.
-
-To see the miner itself, open the rig's shell (`>_` at the top of the rig's page) and type `showminer`. Press Ctrl+A,
-then D to leave it; the miner keeps running. When the miner stops, mmpOS starts it again.
-
-### Updating
-
-Edit the miner profile: put the new version's link in **Custom miner download url** and save. The rigs that use it
-install the new version by themselves.
-
-### Tips
-
-- Set clocks, power limits and fans in mmpOS, and leave Amazing Miner's GPU tuning options out of the Arguments.
-- A GPU at 0: the miner's screen (`showminer`) says why, for example not enough GPU memory for that algorithm, or an
-  NVIDIA driver that is too old.
-- The API listens on `127.0.0.1` at the profile's **Api port**, where mmpOS reads it. `--api-bind 0.0.0.0:<port>` at
-  the end of the Arguments opens it, and the [web page](#web-page), to your network.
 
 ## HTTP API
 
