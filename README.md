@@ -475,11 +475,12 @@ amazingminer -a etchash -o stratum+tcp://pool:1010 -u WALLET.rig1 --intelli-tune
 - **What it saves:** memory-heavy algorithms (Etchash, Autolykos2, Octopus) often keep their whole hashrate at a much
   lower clock: on an RTX 5070 a third less power for 99.6 % of the hashrate. Compute-heavy ones (PearlHash, QPoW,
   kHeavyHash) lose hashrate with the clock: 97 % saves about a tenth of the power, 90 % about a third.
-- **Safe:** it only lowers the core clock; nothing is overclocked and the voltage stays the driver's. Everything is
-  set back when the miner exits. It keeps watching while mining and raises the clock again if the hashrate drops.
-- **Where:** NVIDIA RTX 20 series and newer, run as administrator (Windows) or root (Linux, HiveOS, mmpOS); AMD RX 5000,
-  6000 and 7000 on Windows (AMD Software installed) and on Linux (root, with overdrive enabled, as HiveOS has it); Intel
-  Arc A-series on Linux (root). Several GPUs are tuned at once, each on its own. Not yet for KawPow, FiroPow, ProgPowZ, ProgPowEpic, NebHash, XelisHashV3 and Cuckaroo29. A power limit, memory
+- **Safe:** it only lowers the core clock (on AMD RX 9000 and Intel Arc on Windows also the power limit); nothing is
+  overclocked and the voltage stays the driver's. Everything is set back when the miner exits. It keeps watching while
+  mining and raises the clock again if the hashrate drops.
+- **Where:** NVIDIA RTX 20 series and newer, run as administrator (Windows) or root (Linux, HiveOS, mmpOS); AMD RX 5000
+  and newer on Windows (AMD Software installed) and on Linux (root, with overdrive enabled, as HiveOS has it); Intel
+  Arc A-series on Windows (administrator) and on Linux (root). Several GPUs are tuned at once, each on its own. Not yet for KawPow, FiroPow, ProgPowZ, ProgPowEpic, NebHash, XelisHashV3, Cuckaroo29 and BTX MatMul. A power limit, memory
   clock or memory offset from your management tool or `--pl` / `--moff` stays; leave the core clock out of them.
 
 ## HTTP API
