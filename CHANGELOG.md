@@ -8,7 +8,7 @@ version. Partner brands publish these notes too, with "Amazing Miner" replaced b
 awesomeminer.com and no "amazingminer" command lines in the notes. -->
 # Amazing Miner release notes
 
-## 0.5.2 (December 8, 2026)
+## 1.0.0 (December 11, 2026)
 - The first public release of Amazing Miner
 - 22 algorithms, all popular coins included
 - NVIDIA, AMD and Intel Arc GPUs mine side by side in one rig, on Windows and Linux. The GPU driver is all you need: no CUDA toolkit, SDK or runtime to install
