@@ -8,6 +8,12 @@ version. Partner brands publish these notes too, with "Amazing Miner" replaced b
 awesomeminer.com and no "amazingminer" command lines in the notes. -->
 # Amazing Miner release notes
 
+## 1.0.1 (December 14, 2026)
+- Much faster NEBHash: 2.5 to 3.5 times the hashrate on NVIDIA RTX 50 and AMD RX 6000 and RX 7000 cards, about 50 % more on RTX 30
+- Higher hashrates on NVIDIA RTX 20, 30, 40 and 50 cards, among them Pearl, Proxima, QPoW, kHeavyHash, XelisHash, Tip5, Noid and NexaPow
+- AMD Radeon VII: much higher hashrates on most algorithms
+- Higher hashrates on other AMD cards (QHash, NexaPow, Cuckaroo29) and on older NVIDIA cards (kHeavyHash, NexaPow)
+
 ## 1.0.0 (December 11, 2026)
 - The first public release of Amazing Miner
 - 22 algorithms, all popular coins included
