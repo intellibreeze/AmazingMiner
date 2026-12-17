@@ -8,6 +8,15 @@ version. Partner brands publish these notes too, with "Amazing Miner" replaced b
 awesomeminer.com and no "amazingminer" command lines in the notes. -->
 # Amazing Miner release notes
 
+## 1.1.0 (December 17, 2026)
+- Mine on your processor: RandomX (Monero, Tari's RandomX lane, Zephyr), RandomEpic (Epic Cash) and XelisHash v3 (XELIS), on its own or next to your GPUs (--instance cpu runs a second miner for the CPU).
+- Windows: CPU mining comes in its own package, AmazingMiner-1.1.0-windows-x64-gpu-cpu.zip, which mines on GPUs and the CPU. The regular package stays GPU-only and contains no CPU mining code.
+- Linux, HiveOS, mmpOS and Docker: CPU mining is included in every package.
+- Huge pages, worth 20–50 % on RandomX, set up with one command: amazingminer --cpu-huge-pages-setup (Windows asks for administrator rights once; then sign out and in, or restart). Without huge pages the miner picks the fastest thread count by itself.
+- The Setup page offers CPU coins when the CPU module is present, and the dashboard shows the CPU as its own device.
+- IntelliTune boost: --intelli-tune 101 to 105 raises the hashrate on NVIDIA RTX 20 and newer with a safe core clock offset. --intelli-tune-mode aggressive goes further.
+- Improved hashrate performance
+
 ## 1.0.1 (December 14, 2026)
 - Much faster NEBHash: 2.5 to 3.5 times the hashrate on NVIDIA RTX 50 and AMD RX 6000 and RX 7000 cards, about 50 % more on RTX 30
 - Higher hashrates on NVIDIA RTX 20, 30, 40 and 50 cards, among them Pearl, Proxima, QPoW, kHeavyHash, XelisHash, Tip5, Noid and NexaPow
