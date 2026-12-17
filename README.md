@@ -16,11 +16,11 @@
 <!-- BEGIN GENERATED coins: DevTools --render-readme, from config/algorithms.json, config/coins.json and config/devfee-targets.json. Do not edit. -->
 
 <p align="center">
-  Abelian&nbsp;· BTX&nbsp;· Conflux&nbsp;· Decred&nbsp;· Epic&nbsp;Cash&nbsp;· Ergo&nbsp;· Ethereum&nbsp;Classic&nbsp;· EthereumPoW&nbsp;· Firo&nbsp;· Kaspa&nbsp;· Neoxa&nbsp;· Neptune&nbsp;Cash&nbsp;· Neurai&nbsp;· Neural&nbsp;Engine&nbsp;Byte&nbsp;· Nexa&nbsp;· OctaSpace&nbsp;· Parano1d&nbsp;· Pearl&nbsp;· Proxima&nbsp;· Quai&nbsp;· Quantus&nbsp;· QuarkChain&nbsp;· Qubitcoin&nbsp;· Ravencoin&nbsp;· Tari&nbsp;· XELIS&nbsp;· Zano
+  Abelian&nbsp;· BTX&nbsp;· Conflux&nbsp;· Decred&nbsp;· Epic&nbsp;Cash&nbsp;· Ergo&nbsp;· Ethereum&nbsp;Classic&nbsp;· EthereumPoW&nbsp;· Firo&nbsp;· Kaspa&nbsp;· Monero&nbsp;· Neoxa&nbsp;· Neptune&nbsp;Cash&nbsp;· Neurai&nbsp;· Neural&nbsp;Engine&nbsp;Byte&nbsp;· Nexa&nbsp;· OctaSpace&nbsp;· Parano1d&nbsp;· Pearl&nbsp;· Proxima&nbsp;· Quai&nbsp;· Quantus&nbsp;· QuarkChain&nbsp;· Qubitcoin&nbsp;· Ravencoin&nbsp;· Tari&nbsp;· XELIS&nbsp;· Zano&nbsp;· Zephyr
 </p>
 
 <p align="center">
-  <sub>Any coin on one of its 22 algorithms</sub>
+  <sub>Any coin on one of its 25 algorithms · no dev fee on 1 of them</sub>
 </p>
 
 <!-- END GENERATED coins -->
@@ -103,7 +103,9 @@ network needs one.
 
 Tell the miner how much of its hashrate each GPU must keep, and it finds the lowest core clock that holds it, every GPU
 on its own, while mining goes on. The result is saved for the next start, and the miner keeps watching: if the hashrate
-drops, it raises the clock again.
+drops, it raises the clock again. On NVIDIA and AMD it can also go the other way: up to 5 % more hashrate, with a core
+clock step (NVIDIA) or memory clock step (AMD) that is safe on every card of the series and only as much extra power as
+that needs.
 
 ### Hashrate split for hosting and shared rigs
 
@@ -129,6 +131,7 @@ management and profit-switching software. Awesome Miner can start, monitor and p
 |---|---|
 | `amazingminer.exe` | The miner |
 | `am-*.dll` | The GPU engines: CUDA for NVIDIA, OpenCL for AMD and Intel. Keep them next to the miner |
+| `am-cpu.dll` | The CPU module (see [CPU mining](#cpu-mining)) |
 | `msquic.dll` | The QUIC library for QPoW pools that use QUIC |
 | `license.txt` | The license |
 | `ThirdPartyLicense.txt` | The licenses of the third-party components in the miner |
@@ -143,6 +146,7 @@ management and profit-switching software. Awesome Miner can start, monitor and p
 |---|---|
 | `amazingminer` | The miner |
 | `libam-*.so` | The GPU engines: CUDA for NVIDIA, OpenCL for AMD and Intel. Keep them next to the miner |
+| `libam-cpu.so` | The CPU module (see [CPU mining](#cpu-mining)) |
 | `license.txt` | The license |
 | `ThirdPartyLicense.txt` | The licenses of the third-party components in the miner |
 | `readme.txt` | This file |
@@ -159,6 +163,7 @@ website:
 |---|---|
 | `AmazingMiner-<version>-windows-x64.zip` | Windows 10 / 11, 64-bit |
 | `AmazingMiner-<version>-linux-x64.tar.xz` | Linux x64 (Ubuntu 22.04 or newer) |
+| `AmazingMiner-<version>-windows-x64-gpu-cpu.zip` | Windows 10 / 11, 64-bit, with CPU mining: everything in the Windows package plus CPU mining, see [CPU mining](#cpu-mining) |
 | `amazingminer_custom-<version>.tar.gz` | HiveOS and mmpOS (custom miner) |
 | `SHA256SUMS.txt` | SHA-256 checksums of the archives |
 | `SHA256SUMS.txt.asc` | GPG signature of `SHA256SUMS.txt` |
@@ -169,35 +174,39 @@ website:
 
 <!-- BEGIN GENERATED algorithms: DevTools --render-readme, from config/algorithms.json, config/coins.json and config/devfee-targets.json. Do not edit. -->
 
-| Algorithm | `-a` name (aliases) | Coins | Dev fee |
-|---|---|---|---|
-| AbelHash | `abelian` (`abel`, `abelhash`, `abelethash`) | Abelian (ABEL) | 1 % |
-| Autolykos2 | `autolykos2` (`erg`, `autolykos`, `ergo`) | Ergo (ERG) | 1 % |
-| Blake3DCR | `blake3dcr` (`dcr`, `decred`, `blake3decred`) | Decred (DCR) | 1 % |
-| BTX MatMul | `btxmatmul` (`btx`, `matmul`) | BTX (BTX) | 1 % |
-| Cuckaroo29 | `cuckaroo29` (`xtm`, `c29`, `cr29`) | Tari (XTM) | 1 % |
-| Etchash | `etchash` (`etc`) | Ethereum Classic (ETC) | 1 % |
-| Ethash | `ethash` (`ethw`, `octa`, `qkc`) | EthereumPoW (ETHW), OctaSpace (OCTA), QuarkChain (QKC) | 1 % |
-| FiroPow | `firopow` (`firo`) | Firo (FIRO) | 1 % |
-| KawPow | `kawpow` (`rvn`, `neox`, `quai`, `xna`) | Ravencoin (RVN), Neoxa (NEOX), Quai (QUAI), Neurai (XNA) | 1 % |
-| kHeavyHash | `kheavyhash` (`kas`, `kaspa`) | Kaspa (KAS) | 1 % |
-| NEBHash | `nebhash` (`neb`, `nebhashv2`, `neb2`) | Neural Engine Byte (NEB) | 1 % |
-| NexaPow | `nexapow` (`nexa`) | Nexa (NEXA) | 1 % |
-| Noid | `noid` (`poseidon2b`, `parano1d`) | Parano1d (NOID) | 1 % |
-| Octopus | `octopus` (`cfx`) | Conflux (CFX) | 1 % |
-| PearlHash | `pearl` (`prl`, `pearlhash`) | Pearl (PRL) | 1 % |
-| ProgPowEpic | `progpowepic` (`epic`, `progpow`) | Epic Cash (EPIC) | 1 % |
-| ProgPowZ | `progpowz` (`zano`) | Zano (ZANO) | 1 % |
-| Proxima | `proxima` (`prox`, `txidblake2b`) | Proxima (PROX) | 1 % |
-| QHash | `qhash` (`qtc`, `qubitcoin`) | Qubitcoin (QTC) | 1 % |
-| QPoW | `qpow` (`quan`, `quantus`) | Quantus (QUAN) | 1 % |
-| Tip5 | `tip5` (`npt`, `neptune`, `neptunecash`) | Neptune Cash (NPT) | 1 % |
-| XelisHash v3 | `xelishashv3` (`xel`, `xelishash`, `xelisv3`, `xelis`) | XELIS (XEL) | 1 % |
+| Algorithm | `-a` name (aliases) | Coins | NVIDIA | AMD | Intel | CPU | Dev fee |
+|---|---|---|---|---|---|---|---|
+| AbelHash | `abelian` (`abel`, `abelhash`, `abelethash`) | Abelian (ABEL) | yes | yes | yes | no | 1 % |
+| Autolykos2 | `autolykos2` (`erg`, `autolykos`, `ergo`) | Ergo (ERG) | yes | yes | yes | no | 1 % |
+| Blake3DCR | `blake3dcr` (`dcr`, `decred`, `blake3decred`) | Decred (DCR) | yes | yes | yes | no | 1 % |
+| BTX MatMul | `btxmatmul` (`btx`, `matmul`) | BTX (BTX) | yes | yes | yes | no | 1 % |
+| Cuckaroo29 | `cuckaroo29` (`xtm`, `c29`, `cr29`) | Tari (XTM) | yes | yes | yes | no | 1 % |
+| Etchash | `etchash` (`etc`) | Ethereum Classic (ETC) | yes | yes | yes | no | 1 % |
+| Ethash | `ethash` (`ethw`, `octa`, `qkc`) | EthereumPoW (ETHW), OctaSpace (OCTA), QuarkChain (QKC) | yes | yes | yes | no | 1 % |
+| FiroPow | `firopow` (`firo`) | Firo (FIRO) | yes | yes | yes | no | 1 % |
+| KawPow | `kawpow` (`rvn`, `neox`, `quai`, `xna`) | Ravencoin (RVN), Neoxa (NEOX), Quai (QUAI), Neurai (XNA) | yes | yes | yes | no | 1 % |
+| kHeavyHash | `kheavyhash` (`kas`, `kaspa`) | Kaspa (KAS) | yes | yes | yes | no | 1 % |
+| NEBHash | `nebhash` (`neb`, `nebhashv2`, `neb2`) | Neural Engine Byte (NEB) | GTX 10+ | yes | yes | no | 1 % |
+| NexaPow | `nexapow` (`nexa`) | Nexa (NEXA) | yes | yes | yes | no | 1 % |
+| Noid | `noid` (`poseidon2b`, `parano1d`) | Parano1d (NOID) | yes | yes | yes | no | 1 % |
+| Octopus | `octopus` (`cfx`) | Conflux (CFX) | yes | yes | no | no | 1 % |
+| PearlHash | `pearl` (`prl`, `pearlhash`) | Pearl (PRL) | GTX 10+ | yes | yes | no | 1 % |
+| ProgPowEpic | `progpowepic` (`epic`, `progpow`) | Epic Cash (EPIC) | yes | yes | yes | no | 1 % |
+| ProgPowZ | `progpowz` (`zano`) | Zano (ZANO) | yes | yes | yes | no | 1 % |
+| Proxima | `proxima` (`prox`, `txidblake2b`) | Proxima (PROX) | yes | yes | yes | no | 1 % |
+| QHash | `qhash` (`qtc`, `qubitcoin`) | Qubitcoin (QTC) | yes | yes | yes | no | 1 % |
+| QPoW | `qpow` (`quan`, `quantus`) | Quantus (QUAN) | yes | yes | yes | no | 1 % |
+| RandomEpic | `randomepic` (`rxepic`, `randomxepic`) | Epic Cash (EPIC) | no | no | no | yes | 1 % |
+| RandomX | `randomx` (`xmr`, `zeph`, `rx0`, `monero`) | Monero (XMR), Tari (XTM), Zephyr (ZEPH) | no | no | no | yes | 1 % |
+| RandomX v2 | `randomxv2` (`rx2`, `rxv2`, `randomx2`) | Monero (XMR) | no | no | no | yes | 0 % |
+| Tip5 | `tip5` (`npt`, `neptune`, `neptunecash`) | Neptune Cash (NPT) | yes | yes | yes | no | 1 % |
+| XelisHash v3 | `xelishashv3` (`xel`, `xelishash`, `xelisv3`, `xelis`) | XELIS (XEL) | yes | yes | yes | yes | 1 % |
 
 <!-- END GENERATED algorithms -->
 
 Every algorithm runs on every supported NVIDIA, AMD and Intel GPU that has enough free
 memory. `amazingminer --list-algorithms` shows, for each of your GPUs, which algorithms fit in its free memory today.
+The algorithms with "yes" under CPU mine on the processor, with the CPU package: see [CPU mining](#cpu-mining).
 
 ## Supported GPUs
 
@@ -239,6 +248,70 @@ out. AMD and Intel GPUs in the same rig still mine.
 - Windows 10 or Windows 11, 64-bit
 - Linux x64: Ubuntu 22.04 or newer. QUIC pools (QPoW only) also need the distribution's `libmsquic` package; stratum
   pools work without it.
+
+## CPU mining
+
+Amazing Miner mines the algorithms with "yes" under CPU in [Supported algorithms](#supported-algorithms) on the
+processor with its CPU module. On Linux every package has it (`libam-cpu.so`), the HiveOS and mmpOS package too. On
+Windows it is a download of its own, the CPU package (its file name ends in `-gpu-cpu.zip`, with `am-cpu.dll`):
+the whole miner, so it mines on GPUs too. The Windows package without `-gpu-cpu` has no CPU mining, because antivirus
+programs flag CPU miners far more often than GPU miners.
+
+An algorithm that mines only on the processor takes it by itself. One that mines on GPUs too, such as XelisHash v3,
+mines on the GPUs unless `-d cpu` says the processor:
+
+```
+amazingminer -a randomx -o stratum+tcp://xmr.kryptex.network:7029 -u XMRWALLET.rig1
+amazingminer -a xelishashv3 -d cpu -o stratum+tcp://xel.kryptex.network:7019 -u XELWALLET.rig1
+```
+
+On the web page, the CPU button above the coins offers the coins mined on the processor.
+
+**GPUs and CPU at the same time.** One Amazing Miner mines one algorithm. Start a second one with `--instance` for the
+other: it has its own settings, log file (`logs/amazingminer-cpu.log`) and web page (`http://localhost:4026/`), so
+the two never get in each other's way. Management tools such as Awesome Miner run them as two miners.
+
+```
+amazingminer -a kawpow -o stratum+tcp://rvn.kryptex.network:7031 -u RWALLET.rig1
+amazingminer --instance cpu -a randomx -o stratum+tcp://xmr.kryptex.network:7029 -u XMRWALLET.rig1
+```
+
+**Huge pages.** RandomX mines 20 to 50 % faster with huge pages (2 MB memory pages). Amazing Miner uses them when the
+system gives them, and says at the start how to get them when it does not:
+
+- Windows: your account needs the "Lock pages in memory" right, once. Run `amazingminer --cpu-huge-pages-setup`:
+  Windows asks for administrator rights, the right is granted to your account, then sign out and in again. Mining
+  itself needs no administrator rights. By hand instead (Windows Pro): as an administrator, run `secpol.msc`, open Local
+  Policies, User Rights Assignment, Lock pages in memory, add your account, then sign out and in again.
+  `--cpu-huge-pages-remove` takes the right away again.
+- Linux: run `sudo amazingminer --cpu-huge-pages-setup` once. It reserves RandomX's pages now and at every
+  start of the computer (`/etc/sysctl.d/80-am-cpu-huge-pages.conf`; `--cpu-huge-pages-remove` deletes it). Run as root,
+  Amazing Miner also reserves what a run needs when it starts. By hand instead: `sudo sysctl -w vm.nr_hugepages=1280`
+  (2.5 GB).
+
+**MSR mod.** On Linux, run as root (`sudo`), Amazing Miner changes a few of the CPU's model-specific registers while
+it mines RandomX (or XelisHash v3 on Intel's Kaby Lake and Coffee Lake, about 1 %), where the values for the CPU's
+family are measured, and sets them back when it exits (after a crash:
+at the next start, or `sudo amazingminer --cpu-msr-restore`; a restart of the computer resets them too). It
+never asks for root itself; without it the log says what the mod would gain. `--cpu-msr off` leaves the registers alone.
+Not on Windows.
+
+**Antivirus.** Antivirus programs flag CPU miners even more often than GPU miners. If yours removes the CPU module or
+the miner, add an exclusion for the Amazing Miner folder; do not turn the protection off.
+
+| Option | Description |
+|---|---|
+| `--cpu-threads <n>` | Hashing threads (default: RandomX one per 2 MB of the processor's L3 cache, at most its logical processors; XelisHash v3 every logical processor) |
+| `--cpu-priority <p>` | The threads' priority: `normal` (default), `low` or `idle` |
+| `--cpu-affinity <list>` | Thread i on the i-th logical processor listed, e.g. `0,2,4,6` (default: one thread per core first, then the cores' second threads) |
+| `--cpu-no-affinity` | Do not pin the threads to logical processors |
+| `--cpu-mode <mode>` | RandomX's dataset: `auto` (default: full, light when the memory is short), `full` (2.3 GB, fast) or `light` (256 MB, several times slower) |
+| `--cpu-huge-pages <m>` | `auto` (default: huge pages when the system gives them) or `off` |
+| `--cpu-huge-pages-setup` | Set up huge pages once and exit: on Windows the account's "Lock pages in memory" right (asks for administrator rights; sign out and in afterwards), on Linux (`sudo`) RandomX's pages at every start |
+| `--cpu-huge-pages-remove` | Take that setup back and exit |
+| `--cpu-msr <m>` | Linux only: the MSR mod (RandomX; XelisHash v3 on some Intel CPUs): `auto` (default: on Linux when the miner runs as root and the CPU family's values are known; set back at exit) or `off` |
+| `--cpu-msr-restore` | Linux only: set back the MSR values a miner that crashed left, and exit (as root) |
+| `--self-test` | Check the CPU module with its built-in test vectors and exit |
 
 ## Usage
 
@@ -301,6 +374,9 @@ amazingminer -a firopow -o stratum+tcp://pool.woolypooly.com:3104 -u FIROWALLET.
 # Epic Cash
 amazingminer -a progpowepic -o stratum+tcp://epic.pool-pay.com:3333 -u WALLET@epicbox.epiccash.com+rig1
 
+# Monero on the CPU (the CPU package), next to a miner on the GPUs
+amazingminer --instance cpu -a randomx -o stratum+tcp://xmr.kryptex.network:7029 -u XMRWALLET.rig1
+
 # Measure the hashrate without a pool
 amazingminer -a etchash --benchmark
 ```
@@ -351,6 +427,7 @@ A share of the hashrate to a second pool or wallet: a hosting fee, or two owners
 | `--open` | Open the web page in the browser when mining starts (Windows) |
 | `--api-password <password>` | Let other computers control the miner (pause, stop, settings) on the web page or through the [HTTP API](#http-api) (at least 8 characters, with `--api-bind 0.0.0.0:4025`). Without it they can only read. Also the `AM_API_PASSWORD` environment variable |
 | `--log-file <path>` | Log file (default: `logs/amazingminer.log` next to the executable) |
+| `--instance <name>` | A second miner on this computer (e.g. the CPU next to the GPUs): its own settings, log file (`logs/amazingminer-<name>.log`) and web page port (default: `4026`). `name`: 1 to 16 lower-case letters and digits |
 | `--stats-interval <s>` | Seconds between the statistics tables in the log: hashrate, temperature, fan, power, clock (default: 30, 1 to 3600) |
 | `--no-color` | No colored console output (the `NO_COLOR` environment variable also works) |
 | `--debug` | Verbose logging |
@@ -383,7 +460,8 @@ Less power for a little hashrate, found by the miner itself. See [IntelliTune](#
 
 | Option | Description |
 |---|---|
-| `--intelli-tune <percent>` | Lock each GPU's core clock as low as it keeps this share of its stock hashrate (50 to 99, e.g. 97) |
+| `--intelli-tune <percent>` | Lock each GPU's core clock as low as it keeps this share of its stock hashrate (50 to 99, e.g. 97); 101 to 105 for more hashrate instead (NVIDIA RTX 20 and newer, AMD RX 5000 and newer) |
+| `--intelli-tune-mode <mode>` | With 101 to 105: `safe` (the default) or `aggressive`, a larger core clock or memory clock step (on AMD RX 6000 and newer also a small undervolt) that a weaker card may not take (the safe one follows if it fails) |
 
 **Other**
 
@@ -478,6 +556,20 @@ amazingminer -a etchash -o stratum+tcp://pool:1010 -u WALLET.rig1 --intelli-tune
 - **Safe:** it only lowers the core clock (on AMD RX 9000 and Intel Arc on Windows also the power limit); nothing is
   overclocked and the voltage stays the driver's. Everything is set back when the miner exits. It keeps watching while
   mining and raises the clock again if the hashrate drops.
+- **More hashrate (101 to 105):** on NVIDIA RTX 20 series and newer, `--intelli-tune 105` raises each GPU's hashrate by
+  up to 5 %. It first raises the core clock by a small step that is safe on every card of the series (+45 MHz on an RTX
+  2080, at most +75 MHz), where that helps, then the power limit only as far as needed: at most 20 % above the default
+  and never with the core at 80 °C. On an RTX 2080 mining PearlHash: 105 % at about 253 W instead of 225 W. If the
+  miner sees a rejected share, a hardware error or a crash with the higher clock, it takes the clock step off and never
+  uses it again on that GPU. Memory-heavy algorithms gain little from either, so they mostly stay as they are.
+  `--intelli-tune-mode aggressive` takes a larger clock step (+90 MHz on an RTX 2080, at most +135 MHz), so less of the 5 %
+  has to come from extra power. A weaker card may crash once with it; the miner then never uses that step again on it
+  and tries the safe one instead.
+  On AMD RX 5000 and newer the core clock is left as it is (a higher one brings nothing there): the step is the memory
+  clock (+2.5 %: 2250 -> 2306 MHz on an RX 7600), kept where it helps (memory-heavy algorithms such as Etchash: about
+  +2.4 %) and while the memory stays under 95 °C, then the power limit with the hotspot under 100 °C. The
+  aggressive mode takes 1.8 times the memory step and, on RX 6000 and newer, a small undervolt (-15 mV), which adds about
+  1 % at the same power on PearlHash.
 - **Where:** NVIDIA RTX 20 series and newer, run as administrator (Windows) or root (Linux, HiveOS, mmpOS); AMD RX 5000
   and newer on Windows (AMD Software installed) and on Linux (root, with overdrive enabled, as HiveOS has it); Intel
   Arc A-series on Windows (administrator) and on Linux (root). Several GPUs are tuned at once, each on its own. Not yet for KawPow, FiroPow, ProgPowZ, ProgPowEpic, NebHash, XelisHashV3, Cuckaroo29 and BTX MatMul. A power limit, memory
