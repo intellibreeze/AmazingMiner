@@ -246,8 +246,8 @@ out. AMD and Intel GPUs in the same rig still mine.
 ### Operating systems
 
 - Windows 10 or Windows 11, 64-bit
-- Linux x64: Ubuntu 22.04 or newer. QUIC pools (QPoW only) also need the distribution's `libmsquic` package; stratum
-  pools work without it.
+- Linux x64: Ubuntu 22.04 or newer. QUIC pools (QPoW only) also need the distribution's `libmsquic` package and IPv6,
+  which HiveOS turns off (`ipv6.disable=1`): there, use the pool's stratum port. Stratum pools work without either.
 
 ## CPU mining
 
@@ -421,11 +421,12 @@ A share of the hashrate to a second pool or wallet: a hosting fee, or two owners
 
 | Option | Description |
 |---|---|
-| `--api-bind <ip:port>` | HTTP API and web page (default: `127.0.0.1:4025`, this computer only; `0.0.0.0:4025` for other computers too, read only without `--api-password`). `0` disables it |
+| `--api-bind <ip:port>` | HTTP API and web page (default: `127.0.0.1:4025`, this computer only; `0.0.0.0:4025` for other computers too, without a password unless `--api-password`). `0` disables it |
 | `--setup` | Choose the coin, pool and GPUs on the web page and start mining from there (what a start without options does). Tuning options typed with it are kept |
 | `--no-browser` | With `--setup`: do not open the browser |
 | `--open` | Open the web page in the browser when mining starts (Windows) |
-| `--api-password <password>` | Let other computers control the miner (pause, stop, settings) on the web page or through the [HTTP API](#http-api) (at least 8 characters, with `--api-bind 0.0.0.0:4025`). Without it they can only read. Also the `AM_API_PASSWORD` environment variable |
+| `--api-password <password>` | Other computers need this password to read and control the miner on the web page or through the [HTTP API](#http-api) (at least 8 characters, with `--api-bind 0.0.0.0:4025`). The password can also be set in the `AM_API_PASSWORD` environment variable |
+| `--api-password-mode <mode>` | What the password protects (default: `network`). `network`: require the password for all access from other computers. `all`: require the password for all web page and API access, local and remote |
 | `--log-file <path>` | Log file (default: `logs/amazingminer.log` next to the executable) |
 | `--instance <name>` | A second miner on this computer (e.g. the CPU next to the GPUs): its own settings, log file (`logs/amazingminer-<name>.log`) and web page port (default: `4026`). `name`: 1 to 16 lower-case letters and digits |
 | `--stats-interval <s>` | Seconds between the statistics tables in the log: hashrate, temperature, fan, power, clock (default: 30, 1 to 3600) |
@@ -582,16 +583,19 @@ While mining, `http://127.0.0.1:4025/api` returns one JSON document with the min
 connection, the dev fee, and each GPU's hashrate, temperature, fan, power, clocks and the tuning the miner applied,
 and the coin mined with its estimated revenue.
 Use `--api-bind 0.0.0.0:4025` to reach it from other computers, or `--api-bind 0` to turn it off; at start the miner
-lists the addresses to use. Other computers can only read, unless the miner has `--api-password`: then a tool signs in
-and sends the token it gets with each command, for example
+lists the addresses to use. Without `--api-password` other computers read the API without a password, and a command
+needs only the token from `/api/session`. With it, a tool on another computer signs in and sends the token it gets
+with each request, reading too, for example
 
 ```
 curl -X POST -H "Content-Type: application/json" -d '{"password":"<password>"}' http://192.168.1.25:4025/api/login
+curl -H "X-AmazingMiner-Token: <token>" http://192.168.1.25:4025/api
 curl -X POST -H "Content-Type: application/json" -H "X-AmazingMiner-Token: <token>" http://192.168.1.25:4025/api/control/pause
 ```
 
-A token lasts 12 hours, and until the miner restarts: sign in again when a command answers 403. The commands are
-`pause`, `start`, `stop` and `quit`.
+A token lasts 12 hours, and until the miner restarts: sign in again when a request answers 403. The commands are
+`pause`, `start`, `stop` and `quit`. With `--api-password-mode all` the mining computer needs the token too:
+`curl -H "X-AmazingMiner-Token: <token>" http://127.0.0.1:4025/api`.
 
 ## Estimated revenue
 
@@ -616,11 +620,13 @@ options, the miner sets itself up on this page (see Quick start); the settings a
 `data/amazingminer-settings.json` next to the executable. While mining, **Change settings** stops mining and goes back to
 the setup with the current settings.
 
-Only a browser on the mining computer can set up or control the miner. To do it from another computer (a rig without
-a screen, for example), start the miner with `--api-bind 0.0.0.0:4025 --api-password <password>`, open the network
-address the miner lists at start (`http://192.168.1.25:4025/`, for example) and sign in on the page. On the mining
-computer that address works too, without the password. The password is sent unencrypted: use it on your own network
-only.
+To watch, set up or control the miner from another computer (a rig without a screen, for example), start it with
+`--api-bind 0.0.0.0:4025` and open the network address the miner lists at start (`http://192.168.1.25:4025/`, for
+example). Every computer that reaches it can then do everything on the page, without a password. Add
+`--api-password <password>` to require the password from other computers: the page shows only its sign-in until you
+sign in. On the mining computer the page works without the password. The password is sent unencrypted: use it on your
+own network only. To require the password for everything, the mining computer included, add
+`--api-password-mode all`.
 
 ## Using Amazing Miner with Awesome Miner
 
