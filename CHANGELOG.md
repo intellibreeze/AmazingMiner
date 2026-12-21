@@ -8,6 +8,12 @@ version. Partner brands publish these notes too, with "Amazing Miner" replaced b
 awesomeminer.com and no "amazingminer" command lines in the notes. -->
 # Amazing Miner release notes
 
+## 1.1.1 (December 21, 2026)
+- Improved hashrate performance, including Pearl
+- Improved stability for pause and resume of individual GPUs
+- Configuration of API password settings have been updated
+- Updates to web interface
+
 ## 1.1.0 (December 17, 2026)
 - Mine on your processor: RandomX (Monero, Tari's RandomX lane, Zephyr), RandomEpic (Epic Cash) and XelisHash v3 (XELIS), on its own or next to your GPUs (--instance cpu runs a second miner for the CPU).
 - Windows: CPU mining comes in its own package, AmazingMiner-1.1.0-windows-x64-gpu-cpu.zip, which mines on GPUs and the CPU. The regular package stays GPU-only and contains no CPU mining code.
