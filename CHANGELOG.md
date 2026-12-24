@@ -8,6 +8,18 @@ version. Partner brands publish these notes too, with "Amazing Miner" replaced b
 awesomeminer.com and no "amazingminer" command lines in the notes. -->
 # Amazing Miner release notes
 
+## 1.1.2 (December 24, 2026)
+- AMD RX 9000 on Windows: higher hashrates on Pearl, Proxima, QPoW and QHash
+- NVIDIA RTX 20: about 10 % more on Blake3DCR, and BTX MatMul no longer runs at half speed when the card is not the first in the computer
+- Hashrate gains on NVIDIA GTX 10 and RTX 20, 30, 40 and 50 cards, among them Pearl, ProgPowZ, ProgPowEpic, FiroPow, Octopus, NexaPow, XelisHash v3 and Noid
+- GPU numbers are the same as in Awesome Miner: Intel processor graphics no longer take a number. If you choose GPUs by number on a computer with Intel processor graphics, check the numbers
+- A second miner started with --instance is now restarted after a crash or a lost GPU, like the first one
+- The setup page says when no GPU can mine, and what to check
+- AMD RX 400 and RX 500 on new Linux kernels: the miner stops with an error when the system ends its GPU work
+- AMD RX 6000: a clear message when the graphics driver is too old for Pearl
+- Connection errors name the SOCKS5 proxy when it is the one that does not answer
+- SHA256SUMS.txt can be checked with sha256sum on Linux
+
 ## 1.1.1 (December 21, 2026)
 - Improved hashrate performance, including Pearl
 - Improved stability for pause and resume of individual GPUs
