@@ -16,11 +16,11 @@
 <!-- BEGIN GENERATED coins: DevTools --render-readme, from config/algorithms.json, config/coins.json and config/devfee-targets.json. Do not edit. -->
 
 <p align="center">
-  Abelian&nbsp;· BTX&nbsp;· Conflux&nbsp;· Decred&nbsp;· Epic&nbsp;Cash&nbsp;· Ergo&nbsp;· Ethereum&nbsp;Classic&nbsp;· EthereumPoW&nbsp;· Firo&nbsp;· Kaspa&nbsp;· Monero&nbsp;· Neoxa&nbsp;· Neptune&nbsp;Cash&nbsp;· Neurai&nbsp;· Neural&nbsp;Engine&nbsp;Byte&nbsp;· Nexa&nbsp;· OctaSpace&nbsp;· Parano1d&nbsp;· Pearl&nbsp;· Proxima&nbsp;· Quai&nbsp;· Quantus&nbsp;· QuarkChain&nbsp;· Qubitcoin&nbsp;· Ravencoin&nbsp;· Tari&nbsp;· XELIS&nbsp;· Zano&nbsp;· Zephyr
+  Abelian&nbsp;· BTX&nbsp;· Conflux&nbsp;· Decred&nbsp;· Epic&nbsp;Cash&nbsp;· Ergo&nbsp;· Ethereum&nbsp;Classic&nbsp;· EthereumPoW&nbsp;· Firo&nbsp;· Kaspa&nbsp;· Monero&nbsp;· Neoxa&nbsp;· Neptune&nbsp;Cash&nbsp;· Neurai&nbsp;· Neural&nbsp;Engine&nbsp;Byte&nbsp;· Nexa&nbsp;· OctaSpace&nbsp;· Parano1d&nbsp;· Pearl&nbsp;· Proxima&nbsp;· Quai&nbsp;· Quantus&nbsp;· QuarkChain&nbsp;· Qubitcoin&nbsp;· Ravencoin&nbsp;· Tari&nbsp;· Tenrai&nbsp;· XELIS&nbsp;· Zano&nbsp;· Zecnero&nbsp;· Zephyr
 </p>
 
 <p align="center">
-  <sub>Any coin on one of its 25 algorithms · no dev fee on 1 of them</sub>
+  <sub>Any coin on one of its 27 algorithms · no dev fee on 3 of them</sub>
 </p>
 
 <!-- END GENERATED coins -->
@@ -199,6 +199,8 @@ website:
 | RandomEpic | `randomepic` (`rxepic`, `randomxepic`) | Epic Cash (EPIC) | no | no | no | yes | 1 % |
 | RandomX | `randomx` (`xmr`, `zeph`, `rx0`, `monero`) | Monero (XMR), Tari (XTM), Zephyr (ZEPH) | no | no | no | yes | 1 % |
 | RandomX v2 | `randomxv2` (`rx2`, `rxv2`, `randomx2`) | Monero (XMR) | no | no | no | yes | 0 % |
+| RandomZecnero | `randomzecnero` (`zmr`, `rxzecnero`, `zecnero`) | Zecnero (ZMR) | no | no | no | yes | 0 % |
+| TenQ | `tenq` (`trai`, `tenrai`) | Tenrai (TRAI) | yes | yes | no | no | 0 % |
 | Tip5 | `tip5` (`npt`, `neptune`, `neptunecash`) | Neptune Cash (NPT) | yes | yes | yes | no | 1 % |
 | XelisHash v3 | `xelishashv3` (`xel`, `xelishash`, `xelisv3`, `xelis`) | XELIS (XEL) | yes | yes | yes | yes | 1 % |
 
