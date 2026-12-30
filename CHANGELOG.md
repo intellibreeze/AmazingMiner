@@ -8,6 +8,19 @@ version. Partner brands publish these notes too, with "Amazing Miner" replaced b
 awesomeminer.com and no "amazingminer" command lines in the notes. -->
 # Amazing Miner release notes
 
+## 1.1.3 (December 30, 2026)
+- New algorithms: TenQ (Tenrai) for NVIDIA and AMD GPUs, and RandomZecnero (Zecnero) for CPUs
+- AMD RX 9000: higher hashrate on NEBHash, BTX MatMul, Tip5, Cuckaroo29 and NexaPow
+- AMD RX 6000 and RX 7000 on Linux: higher hashrate on NEBHash and XelisHash v3
+- NVIDIA: higher hashrate on NEBHash, most of all on GTX 10 and RTX 20
+- Faster RandomX on Intel Core Ultra 200 (Arrow Lake)
+- GPUs can be selected by PCI bus number, for example -d bus:4,bus:7
+- Windows: AMD GPUs are detected when the miner is started by a Windows service
+- Pearl: ready for the coming FP8 fork on NVIDIA RTX 50
+- QHash no longer shows hardware errors on a stable GPU
+- The log says when a pool doesn't answer a share, instead of showing it as rejected
+- More pools and coins on the setup page
+
 ## 1.1.2 (December 24, 2026)
 - AMD RX 9000 on Windows: higher hashrates on Pearl, Proxima, QPoW and QHash
 - NVIDIA RTX 20: about 10 % more on Blake3DCR, and BTX MatMul no longer runs at half speed when the card is not the first in the computer
